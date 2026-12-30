@@ -60,8 +60,8 @@ section{padding:64px 0}
 .thumbs img{aspect-ratio:1/1;object-fit:cover;width:100%}
 .thumbs figcaption{font-size:12px;color:var(--muted);padding:6px 10px;background:var(--card)}
 .honors-intro{color:#3c4048;font-size:15px;max-width:52em;margin-bottom:18px}
-.honors-marquee{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
-.honors-track{display:flex;width:max-content;animation:honors-scroll 45s linear infinite}
+.honors-marquee{overflow:hidden}
+.honors-track{display:flex;width:max-content;animation:honors-scroll 100s linear infinite;will-change:transform}
 .honors-marquee:hover .honors-track,.honors-marquee:active .honors-track{animation-play-state:paused}
 @keyframes honors-scroll{from{transform:translateX(-50%)}to{transform:translateX(0)}}
 @media(prefers-reduced-motion:reduce){.honors-track{animation:none}.honors-marquee{overflow-x:auto}}
@@ -95,7 +95,7 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:14px;display:flex;justif
   .hero-grid,.project-grid,.about-grid{grid-template-columns:1fr}
   .cards{grid-template-columns:1fr}
   .honor{flex-basis:168px}
-  .honors-track{animation-duration:32s}
+  .honors-track{animation-duration:80s}
   .nav-links{gap:16px;font-size:14px}
   .project-body{padding:26px}
   .contact{padding:34px 22px}
@@ -185,61 +185,61 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:14px;display:flex;justif
     <p class="honors-intro">在校期间和团队一起拿下的设计竞赛、创新创业奖项与荣誉证明。两件代表作——「喜上眉梢」多功能磁吸氛围灯与「国宝雅韵 · 竹影茶香」趣味茶具——分别获得一等奖并入选作品展。点击任意证书可查看大图。</p>
     <div class="honors-marquee"><div class="honors-track" id="honorsTrack">
       <article class="honor">
-        <a href="assets/honors/computer-design.svg" target="_blank" rel="noopener"><img src="assets/honors/computer-design.svg" alt="中国大学生计算机设计大赛一等奖证书" loading="lazy"></a>
+        <a href="assets/honors/computer-design.svg" target="_blank" rel="noopener"><img src="assets/honors/computer-design.svg" alt="中国大学生计算机设计大赛一等奖证书"></a>
         <div class="honor-body"><span class="level">一等奖 · 2025.08</span>
         <h3>中国大学生计算机设计大赛（高职高专）</h3>
         <p>作品《“喜上眉梢”多功能磁吸氛围灯》，产品设计类。作者：陈联君、邱蕊蕊、朱俊卓；指导教师：李欣怡、陈龙。</p></div>
       </article>
       <article class="honor">
-        <a href="assets/honors/milan-design.svg" target="_blank" rel="noopener"><img src="assets/honors/milan-design.svg" alt="米兰设计周新疆赛区一等奖证书" loading="lazy"></a>
+        <a href="assets/honors/milan-design.svg" target="_blank" rel="noopener"><img src="assets/honors/milan-design.svg" alt="米兰设计周新疆赛区一等奖证书"></a>
         <div class="honor-body"><span class="level">一等奖 · 新疆赛区 · 2025.06</span>
         <h3>米兰设计周中国高校设计学科师生优秀作品展</h3>
         <p>作品《“国宝雅韵 · 竹影茶香”趣味茶具设计》，职教赛道学生组。作者：陈联君、朱俊卓、邱蕊蕊；指导教师：李欣怡、陈龙。</p></div>
       </article>
       <article class="honor">
-        <a href="assets/honors/huang-yanpei.svg" target="_blank" rel="noopener"><img src="assets/honors/huang-yanpei.svg" alt="自治区黄炎培职业教育创新创业大赛一等奖证书" loading="lazy"></a>
+        <a href="assets/honors/huang-yanpei.svg" target="_blank" rel="noopener"><img src="assets/honors/huang-yanpei.svg" alt="自治区黄炎培职业教育创新创业大赛一等奖证书"></a>
         <div class="honor-body"><span class="level">一等奖 · 2026.06</span>
         <h3>第五届自治区黄炎培职业教育创新创业大赛</h3>
         <p>作品《智疆润田——AI 赋能水肥一体机精准灌溉新模式》，团队成员含朱俊卓；指导老师：赵淑萍、石龙。</p></div>
       </article>
       <article class="honor">
-        <a href="assets/honors/skills-contest.svg" target="_blank" rel="noopener"><img src="assets/honors/skills-contest.svg" alt="新疆职业院校技能大赛产品艺术设计团体二等奖证书" loading="lazy"></a>
+        <a href="assets/honors/skills-contest.svg" target="_blank" rel="noopener"><img src="assets/honors/skills-contest.svg" alt="新疆职业院校技能大赛产品艺术设计团体二等奖证书"></a>
         <div class="honor-body"><span class="level">团体二等奖</span>
         <h3>新疆职业院校技能大赛 · 产品艺术设计</h3>
         <p>高职组学生组产品艺术设计赛项团体二等奖。参赛选手：朱俊卓、陈联君；指导教师：李欣怡、陈龙。</p></div>
       </article>
       <article class="honor">
-        <a href="assets/honors/silk-road-lamp.svg" target="_blank" rel="noopener"><img src="assets/honors/silk-road-lamp.svg" alt="丝路精神作品展入选证书，喜上眉梢氛围灯" loading="lazy"></a>
+        <a href="assets/honors/silk-road-lamp.svg" target="_blank" rel="noopener"><img src="assets/honors/silk-road-lamp.svg" alt="丝路精神作品展入选证书，喜上眉梢氛围灯"></a>
         <div class="honor-body"><span class="level">入选 · 2025.12</span>
         <h3>第七届“丝路精神”设计传承与未来作品展</h3>
         <p>学生组入选作品：《“喜上眉梢”多功能磁吸氛围灯》。作者：陈联君、邱蕊蕊、朱俊卓。</p></div>
       </article>
       <article class="honor">
-        <a href="assets/honors/silk-road-tea.svg" target="_blank" rel="noopener"><img src="assets/honors/silk-road-tea.svg" alt="丝路精神作品展入选证书，国宝雅韵茶具" loading="lazy"></a>
+        <a href="assets/honors/silk-road-tea.svg" target="_blank" rel="noopener"><img src="assets/honors/silk-road-tea.svg" alt="丝路精神作品展入选证书，国宝雅韵茶具"></a>
         <div class="honor-body"><span class="level">入选 · 2025.12</span>
         <h3>第七届“丝路精神”设计传承与未来作品展</h3>
         <p>学生组入选作品：《“国宝雅韵 · 竹影茶香”趣味茶具设计》。作者：陈联君、朱俊卓、邱蕊蕊。</p></div>
       </article>
       <article class="honor">
-        <a href="assets/honors/copyright-taoxin.svg" target="_blank" rel="noopener"><img src="assets/honors/copyright-taoxin.svg" alt="陶芯控流作品登记证书" loading="lazy"></a>
+        <a href="assets/honors/copyright-taoxin.svg" target="_blank" rel="noopener"><img src="assets/honors/copyright-taoxin.svg" alt="陶芯控流作品登记证书"></a>
         <div class="honor-body"><span class="level">作品登记 · 2026.10</span>
         <h3>《陶芯控流》作品登记证书</h3>
         <p>美术作品，作者与著作权人：朱俊卓。经新疆维吾尔自治区版权局审核登记。</p></div>
       </article>
       <article class="honor">
-        <a href="assets/honors/challenge-cup.svg" target="_blank" rel="noopener"><img src="assets/honors/challenge-cup.svg" alt="挑战杯校内选拔赛优秀奖证书" loading="lazy"></a>
+        <a href="assets/honors/challenge-cup.svg" target="_blank" rel="noopener"><img src="assets/honors/challenge-cup.svg" alt="挑战杯校内选拔赛优秀奖证书"></a>
         <div class="honor-body"><span class="level">优秀奖 · 校内选拔赛 · 2026.05</span>
         <h3>第十五届“挑战杯”大学生创业计划竞赛</h3>
         <p>《智润疆田》项目获校内选拔赛优秀奖，团队成员含朱俊卓。</p></div>
       </article>
       <article class="honor">
-        <a href="assets/honors/volunteer.svg" target="_blank" rel="noopener"><img src="assets/honors/volunteer.svg" alt="优秀爱心志愿者荣誉证书" loading="lazy"></a>
+        <a href="assets/honors/volunteer.svg" target="_blank" rel="noopener"><img src="assets/honors/volunteer.svg" alt="优秀爱心志愿者荣誉证书"></a>
         <div class="honor-body"><span class="level">校级荣誉 · 2026.03</span>
         <h3>优秀爱心志愿者</h3>
         <p>2024–2025 学年表现优异，被评为乌鲁木齐职业大学优秀爱心志愿者。</p></div>
       </article>
       <article class="honor">
-        <a href="assets/honors/qingma.svg" target="_blank" rel="noopener"><img src="assets/honors/qingma.svg" alt="青马工程大学生骨干培训班结业证书" loading="lazy"></a>
+        <a href="assets/honors/qingma.svg" target="_blank" rel="noopener"><img src="assets/honors/qingma.svg" alt="青马工程大学生骨干培训班结业证书"></a>
         <div class="honor-body"><span class="level">结业证明 · 2026.04</span>
         <h3>“青马工程”大学生骨干培训班结业</h3>
         <p>参加学校“青年马克思主义者培养工程”大学生骨干培训班学习，培训考试成绩合格，准予结业。</p></div>
