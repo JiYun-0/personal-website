@@ -1,39 +1,24 @@
-# 纪云的个人网站
+# 霁云 · 文创设计作品集
 
-一个简洁的个人主页，部署在 GitHub Pages 上。
+工艺美术品设计专业学生的文创设计作品集，部署在 GitHub Pages（jiyunya.eu.cc）。
 
-## 技术栈
+## 内容
 
-- 纯 HTML / CSS / JavaScript
-- 无框架依赖，轻量快速
-- GitHub Pages 托管
+- 天山雪莲陶杯套装（毕业文创主线，进行中）
+- 「乌小鲁」校园 IP 形象美化（视觉练习）
+- 工艺与工具：陶艺、烙画、剪纸、掐丝珐琅；Photoshop、Illustrator；AI 辅助纹样工作流
+
+概念效果图均在页面中明确标注，实物照片随打样进度更新。
+
+## 技术
+
+- 纯 HTML / CSS，单文件 `index.html`，图片在 `assets/`
+- 无框架依赖，GitHub Pages 托管
 
 ## 本地运行
 
-```bash
-# 直接用浏览器打开即可
-open index.html
-```
-
-或使用简单的 HTTP 服务器：
+直接用浏览器打开 `index.html`，或：
 
 ```bash
 npx serve .
 ```
-
-## 部署到 GitHub Pages
-
-1. 将代码推送到 GitHub 仓库
-2. 进入仓库 Settings → Pages
-3. Source 选择 `main` 分支，根目录 `/`
-4. 保存后等待几分钟，网站即可访问
-
-## 自定义
-
-- 修改 `index.html` 中的个人信息
-- 修改 `style.css` 中的颜色主题
-- 添加自己的项目到项目展示区
-
-## 许可证
-
-MIT
