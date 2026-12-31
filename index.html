@@ -60,12 +60,9 @@ section{padding:64px 0}
 .thumbs img{aspect-ratio:1/1;object-fit:cover;width:100%}
 .thumbs figcaption{font-size:12px;color:var(--muted);padding:6px 10px;background:var(--card)}
 .honors-intro{color:#3c4048;font-size:15px;max-width:52em;margin-bottom:18px}
-.honors-marquee{overflow:hidden;height:330px}
-.honors-track{display:flex;width:4440px;animation:honors-scroll 100s linear infinite}
-.honors-marquee:hover .honors-track,.honors-marquee:active .honors-track{animation-play-state:paused}
-@keyframes honors-scroll{from{transform:translateX(-2220px)}to{transform:translateX(0)}}
-@media(prefers-reduced-motion:reduce){.honors-track{animation:none}.honors-marquee{overflow-x:auto}}
-.honor{flex:none;width:208px;min-width:208px;max-width:208px;height:318px;margin-right:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.honors-marquee{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;cursor:grab;-webkit-overflow-scrolling:touch}.honors-marquee::-webkit-scrollbar{display:none}.honors-marquee.dragging{cursor:grabbing}
+.honors-track{display:flex;width:4440px}
+.honor{flex:none;width:208px;min-width:208px;max-width:208px;margin-right:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
 .honor a{display:flex;align-items:center;justify-content:center;width:100%;height:156px;padding:10px;box-sizing:border-box;background:#f4efe4;border-bottom:1px solid var(--line)}
 .honor img{width:100%;height:100%;object-fit:contain;background:#fff;box-shadow:0 1px 6px rgba(38,42,60,.14)}
 .honor-body{padding:12px 14px 14px;display:flex;flex-direction:column;flex:1}
@@ -94,11 +91,9 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:14px;display:flex;justif
 @media(max-width:820px){
   .hero-grid,.project-grid,.about-grid{grid-template-columns:1fr}
   .cards{grid-template-columns:1fr}
-  .honors-marquee{height:310px}
-  .honor{width:168px;min-width:168px;max-width:168px;height:298px}
+  .honor{width:168px;min-width:168px;max-width:168px;}
   .honor a{height:126px}
-  .honors-track{width:3640px;animation-duration:80s;animation-name:honors-scroll-m}
-  @keyframes honors-scroll-m{from{transform:translateX(-1820px)}to{transform:translateX(0)}}
+  .honors-track{width:3640px}
   .nav-links{gap:16px;font-size:14px}
   .project-body{padding:26px}
   .contact{padding:34px 22px}
@@ -185,7 +180,7 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:14px;display:flex;justif
 <section id="honors">
   <div class="wrap">
     <div class="sec-head"><h2>荣誉与证明</h2><span>HONORS</span></div>
-    <p class="honors-intro">在校期间和团队一起拿下的设计竞赛、创新创业奖项与荣誉证明。两件代表作——「喜上眉梢」多功能磁吸氛围灯与「国宝雅韵 · 竹影茶香」趣味茶具——分别获得一等奖并入选作品展。点击任意证书可查看大图。</p>
+    <p class="honors-intro">在校期间和团队一起拿下的设计竞赛、创新创业奖项与荣誉证明。两件代表作——「喜上眉梢」多功能磁吸氛围灯与「国宝雅韵 · 竹影茶香」趣味茶具——分别获得一等奖并入选作品展。左右拖动可滑动浏览，点击任意证书可查看大图。</p>
     <div class="honors-marquee"><div class="honors-track" id="honorsTrack">
       <article class="honor">
         <a href="assets/honors/computer-design.svg" target="_blank" rel="noopener"><img src="assets/honors/computer-design.svg" alt="中国大学生计算机设计大赛一等奖证书"></a>
@@ -311,7 +306,33 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:14px;display:flex;justif
   <span>概念图已标注 · 实物照片将随打样进度更新</span>
 </footer>
 <script>
-(function(){var t=document.getElementById('honorsTrack');if(!t)return;var c=t.innerHTML;t.innerHTML=c+c;var n=t.children.length/2;for(var i=n;i<t.children.length;i++){t.children[i].setAttribute('aria-hidden','true');var a=t.children[i].querySelector('a');if(a)a.setAttribute('tabindex','-1');}})();
+(function(){
+var t=document.getElementById('honorsTrack');if(!t)return;
+var c=t.innerHTML;t.innerHTML=c+c;
+var n=t.children.length/2;
+for(var i=n;i<t.children.length;i++){t.children[i].setAttribute('aria-hidden','true');var a=t.children[i].querySelector('a');if(a)a.setAttribute('tabindex','-1');}
+var box=t.parentElement,half=t.scrollWidth/2;
+box.scrollLeft=half;
+var paused=false,resumeAt=0,dragging=false,startX=0,startLeft=0,moved=0;
+function pause(ms){paused=true;resumeAt=Date.now()+ms;}
+box.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;dragging=true;moved=0;startX=e.clientX;startLeft=box.scrollLeft;box.classList.add('dragging');pause(3000);});
+window.addEventListener('pointermove',function(e){if(!dragging)return;var dx=e.clientX-startX;moved=Math.max(moved,Math.abs(dx));box.scrollLeft=startLeft-dx;pause(3000);});
+window.addEventListener('pointerup',function(){dragging=false;box.classList.remove('dragging');pause(3000);});
+box.addEventListener('touchstart',function(){pause(3000);},{passive:true});
+box.addEventListener('wheel',function(){pause(3000);},{passive:true});
+box.addEventListener('click',function(e){if(moved>6){e.preventDefault();e.stopPropagation();moved=0;}},true);
+var last=performance.now();
+function step(now){
+  var dt=Math.min(now-last,50);last=now;
+  if(paused&&Date.now()>resumeAt)paused=false;
+  if(!paused&&!dragging){
+    box.scrollLeft-=dt*0.022;
+    if(box.scrollLeft<=0)box.scrollLeft+=half;
+  }
+  requestAnimationFrame(step);
+}
+requestAnimationFrame(step);
+})();
 </script>
 </body>
 </html>
