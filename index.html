@@ -60,8 +60,8 @@ section{padding:64px 0}
 .thumbs img{aspect-ratio:1/1;object-fit:cover;width:100%}
 .thumbs figcaption{font-size:12px;color:var(--muted);padding:6px 10px;background:var(--card)}
 .honors-intro{color:#3c4048;font-size:15px;max-width:52em;margin-bottom:18px}
-.honors-marquee{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;cursor:grab;-webkit-overflow-scrolling:touch}.honors-marquee::-webkit-scrollbar{display:none}.honors-marquee.dragging{cursor:grabbing}
-.honors-track{display:flex;width:6216px}
+.honors-marquee{overflow:hidden;cursor:grab;touch-action:pan-y}.honors-marquee::-webkit-scrollbar{display:none}.honors-marquee.dragging{cursor:grabbing}
+.honors-track{display:flex;width:6216px;will-change:transform}.honors-track img{-webkit-user-drag:none;user-select:none}
 .honor{flex:none;width:208px;min-width:208px;max-width:208px;margin-right:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
 .honor a{display:flex;align-items:center;justify-content:center;width:100%;height:156px;padding:10px;box-sizing:border-box;background:#f4efe4;border-bottom:1px solid var(--line)}
 .honor img{width:100%;height:100%;object-fit:contain;background:#fff;box-shadow:0 1px 6px rgba(38,42,60,.14)}
@@ -335,31 +335,37 @@ var t=document.getElementById('honorsTrack');if(!t)return;
 var c=t.innerHTML;t.innerHTML=c+c;
 var n=t.children.length/2;
 for(var i=n;i<t.children.length;i++){t.children[i].setAttribute('aria-hidden','true');var a=t.children[i].querySelector('a');if(a)a.setAttribute('tabindex','-1');}
-var box=t.parentElement,half=t.scrollWidth/2,pos=half;
-box.scrollLeft=pos;
-var paused=false,resumeAt=0,dragging=false,startX=0,startLeft=0,moved=0;
-function pause(ms){paused=true;resumeAt=Date.now()+ms;}
-box.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;dragging=true;moved=0;startX=e.clientX;startLeft=box.scrollLeft;box.classList.add('dragging');pause(3000);});
-window.addEventListener('pointermove',function(e){if(!dragging)return;var dx=e.clientX-startX;moved=Math.max(moved,Math.abs(dx));box.scrollLeft=startLeft-dx;pos=box.scrollLeft;pause(3000);});
-window.addEventListener('pointerup',function(){dragging=false;box.classList.remove('dragging');pause(3000);});
-box.addEventListener('touchstart',function(){pause(3000);},{passive:true});
-box.addEventListener('wheel',function(){pause(3000);},{passive:true});
-var wrapping=false;
-box.addEventListener('scroll',function(){
-  if(wrapping)return;
-  if(box.scrollLeft<half*0.5){wrapping=true;box.scrollLeft+=half;pos+=half;startLeft+=half;wrapping=false;}
-  else if(box.scrollLeft>half*1.5){wrapping=true;box.scrollLeft-=half;pos-=half;startLeft-=half;wrapping=false;}
-},{passive:true});
+var box=t.parentElement,half=t.scrollWidth/2,pos=0;
+var dragging=false,startX=0,startPos=0,moved=0,vel=0,lastX=0,lastT=0,resumeAt=0;
+function norm(){pos=((pos%half)+half)%half;}
+box.addEventListener('pointerdown',function(e){
+  dragging=true;moved=0;vel=0;startX=e.clientX;startPos=pos;lastX=e.clientX;lastT=performance.now();
+  box.classList.add('dragging');box.setPointerCapture(e.pointerId);
+});
+box.addEventListener('pointermove',function(e){
+  if(!dragging)return;
+  var dx=e.clientX-startX;moved=Math.max(moved,Math.abs(dx));
+  pos=startPos-dx;norm();
+  var now=performance.now(),dt=now-lastT;
+  if(dt>0)vel=-(e.clientX-lastX)/dt*16;
+  lastX=e.clientX;lastT=now;
+});
+function end(e){
+  if(!dragging)return;dragging=false;box.classList.remove('dragging');
+  resumeAt=Date.now()+2500;
+}
+box.addEventListener('pointerup',end);
+box.addEventListener('pointercancel',end);
 box.addEventListener('click',function(e){if(moved>6){e.preventDefault();e.stopPropagation();moved=0;}},true);
 var last=performance.now();
 function step(now){
   var dt=Math.min(now-last,50);last=now;
-  if(paused&&Date.now()>resumeAt)paused=false;
-  if(!paused&&!dragging){
-    pos-=dt*0.022;
-    if(pos<=0)pos+=half;
-    box.scrollLeft=pos;
-  } else if(!dragging){pos=box.scrollLeft;}
+  if(!dragging){
+    if(Math.abs(vel)>0.05){pos+=vel;vel*=0.94;}
+    else if(Date.now()>resumeAt){pos-=dt*0.022;}
+    norm();
+  }
+  t.style.transform='translateX('+(-pos)+'px)';
   requestAnimationFrame(step);
 }
 requestAnimationFrame(step);
