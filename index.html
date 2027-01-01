@@ -61,7 +61,7 @@ section{padding:64px 0}
 .thumbs figcaption{font-size:12px;color:var(--muted);padding:6px 10px;background:var(--card)}
 .honors-intro{color:#3c4048;font-size:15px;max-width:52em;margin-bottom:18px}
 .honors-marquee{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;cursor:grab;-webkit-overflow-scrolling:touch}.honors-marquee::-webkit-scrollbar{display:none}.honors-marquee.dragging{cursor:grabbing}
-.honors-track{display:flex;width:4440px}
+.honors-track{display:flex;width:5772px}
 .honor{flex:none;width:208px;min-width:208px;max-width:208px;margin-right:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
 .honor a{display:flex;align-items:center;justify-content:center;width:100%;height:156px;padding:10px;box-sizing:border-box;background:#f4efe4;border-bottom:1px solid var(--line)}
 .honor img{width:100%;height:100%;object-fit:contain;background:#fff;box-shadow:0 1px 6px rgba(38,42,60,.14)}
@@ -93,7 +93,7 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:14px;display:flex;justif
   .cards{grid-template-columns:1fr}
   .honor{width:168px;min-width:168px;max-width:168px;}
   .honor a{height:126px}
-  .honors-track{width:3640px}
+  .honors-track{width:4732px}
   .nav-links{gap:16px;font-size:14px}
   .project-body{padding:26px}
   .contact{padding:34px 22px}
@@ -242,6 +242,24 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:14px;display:flex;justif
         <h3>“青马工程”大学生骨干培训班结业</h3>
         <p>参加学校“青年马克思主义者培养工程”大学生骨干培训班学习，培训考试成绩合格，准予结业。</p></div>
       </article>
+      <article class="honor">
+        <a href="assets/honors/packaging-designer.svg" target="_blank" rel="noopener"><img src="assets/honors/packaging-designer.svg" alt="包装设计师三级职业技能等级证书（已打码）"></a>
+        <div class="honor-body"><span class="level">三级/高级工 · 2026.11</span>
+        <h3>包装设计师职业技能等级证书</h3>
+        <p>在 2026 年新疆职业院校职业技能大赛产品艺术设计项目中获二等奖，晋升包装设计师三级/高级工。</p></div>
+      </article>
+      <article class="honor">
+        <a href="assets/honors/bomengbei.svg" target="_blank" rel="noopener"><img src="assets/honors/bomengbei.svg" alt="搏梦杯创新创业大赛三等奖证书"></a>
+        <div class="honor-body"><span class="level">三等奖 · 2026.07</span>
+        <h3>乌鲁木齐市第十二届“搏梦杯”创新创业大赛</h3>
+        <p>《智疆润田——AI 赋能水肥一体机解决方案新模式》获高职组智能科技赛道三等奖，团队成员含朱俊卓。</p></div>
+      </article>
+      <article class="honor">
+        <a href="assets/honors/putonghua.svg" target="_blank" rel="noopener"><img src="assets/honors/putonghua.svg" alt="普通话水平测试二级甲等证书（已打码）"></a>
+        <div class="honor-body"><span class="level">二级甲等 · 2024.11</span>
+        <h3>普通话水平测试等级证书</h3>
+        <p>测试成绩 89.9 分，等级二级甲等。</p></div>
+      </article>
     </div></div>
   </div>
 </section>
@@ -311,12 +329,12 @@ var t=document.getElementById('honorsTrack');if(!t)return;
 var c=t.innerHTML;t.innerHTML=c+c;
 var n=t.children.length/2;
 for(var i=n;i<t.children.length;i++){t.children[i].setAttribute('aria-hidden','true');var a=t.children[i].querySelector('a');if(a)a.setAttribute('tabindex','-1');}
-var box=t.parentElement,half=t.scrollWidth/2;
-box.scrollLeft=half;
+var box=t.parentElement,half=t.scrollWidth/2,pos=half;
+box.scrollLeft=pos;
 var paused=false,resumeAt=0,dragging=false,startX=0,startLeft=0,moved=0;
 function pause(ms){paused=true;resumeAt=Date.now()+ms;}
 box.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;dragging=true;moved=0;startX=e.clientX;startLeft=box.scrollLeft;box.classList.add('dragging');pause(3000);});
-window.addEventListener('pointermove',function(e){if(!dragging)return;var dx=e.clientX-startX;moved=Math.max(moved,Math.abs(dx));box.scrollLeft=startLeft-dx;pause(3000);});
+window.addEventListener('pointermove',function(e){if(!dragging)return;var dx=e.clientX-startX;moved=Math.max(moved,Math.abs(dx));box.scrollLeft=startLeft-dx;pos=box.scrollLeft;pause(3000);});
 window.addEventListener('pointerup',function(){dragging=false;box.classList.remove('dragging');pause(3000);});
 box.addEventListener('touchstart',function(){pause(3000);},{passive:true});
 box.addEventListener('wheel',function(){pause(3000);},{passive:true});
@@ -326,9 +344,10 @@ function step(now){
   var dt=Math.min(now-last,50);last=now;
   if(paused&&Date.now()>resumeAt)paused=false;
   if(!paused&&!dragging){
-    box.scrollLeft-=dt*0.022;
-    if(box.scrollLeft<=0)box.scrollLeft+=half;
-  }
+    pos-=dt*0.022;
+    if(pos<=0)pos+=half;
+    box.scrollLeft=pos;
+  } else if(!dragging){pos=box.scrollLeft;}
   requestAnimationFrame(step);
 }
 requestAnimationFrame(step);
